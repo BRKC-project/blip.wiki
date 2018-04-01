@@ -6,6 +6,7 @@
 blip is a messaging platform which aims to mimic the properties of a *private conversation*. The emulated properties are:
 
 * the conversation is private.
+* a conversation between N participants doesn't need the participation of X>N parties. 
 * the conversation needs the consent of every participating parties.
 * messages can be edited and revoked before the information exchange actually happens.
 * sender gets informed when the information exchange realizes.
