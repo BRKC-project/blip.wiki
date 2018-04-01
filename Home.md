@@ -6,18 +6,21 @@
 blip is a messaging platform which aims to mimic the properties of a *private conversation*. The emulated properties are:
 
 * the conversation is private.
-* the conversation needs consent from every participating parties.
+* the conversation needs the consent of every participating parties.
 * messages can be edited and revoked before the information exchange actually happens.
 * sender gets informed when the information exchange realizes.
 
 ## Design notes
 
-* Written in JavaScript (Coffee?) and uses WebRTC.
-* Uses HTML5 web storage for persistency, so each node can have 5MB of storage used for key management, chat history and DHT cache.
+* Addresses are public keys. Every message has to get signed by the sender address' private key.
 * All keys are protected by a master secret. Private keys are only decrypted in RAM and destructed after signing.
-* Object store is in RAM.
 * All messages has an expiration time.
-* All messages has to get *opened* to reveal its payload. The identity of the recipient is verified on the sender side at the moment of opening. The sender node has to be up and running for recipient identity checking. The identity verification can be delegated to trusted nodes if necessary.
-* The user ID's are public keys. Every message has to get signed by the sender's private key.
+* Message sending is a two step process. When a sender wants to send a message it first need to send a *manifest*, basically a "letter of intent" to the receiver. The recipient has to *open* the manifest to reveal its payload. The identity of the recipient is verified on the sender side at the moment of opening and payload delivery happens only after that. The sender node has to be up and running for recipient identity checking. The identity verification of the recipient can be delegated to trusted nodes if necessary.
 * Users can create *ID cards* that binds different information to a public key, like name, email etc.
-* The system 
+
+## Technical notes
+
+* Written in JavaScript (Coffee?) and uses WebRTC.
+* Uses HTML5 web storage for persistency, so each node can have 5MB of storage which is only used for key and ID card management, chat history and DHT cache.
+* The object store is kept in RAM.
+* The system punishes rejected manifests and other suspicious behavior.
